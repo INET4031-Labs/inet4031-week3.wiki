@@ -125,13 +125,13 @@ gh auth status
 ### Step 3: Create the repository
 
 ```
-gh repo create inet4031-<your-username> --private --clone
+gh repo create inet4031-<your-username> --clone
 cd inet4031-<your-username>
 ```
 
 Replace `<your-username>` with your actual GitHub username. `--clone` creates it on GitHub and clones it locally in the same step, so you land inside a working local repo.
 
-> **Discussion Q2:** You just created a *private* repo. What's the tradeoff between a private repo and a public one for something you might eventually want to show an employer? Is there a middle ground?
+> **Discussion Q2:** You just created a *public* repo. What's the tradeoff between a private repo and a public one? Is there a middle ground?
 
 ---
 
