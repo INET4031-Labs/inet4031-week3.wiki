@@ -1,4 +1,4 @@
-# Week 2 Lab: Git Fundamentals & Your First Docker Container
+# Week 3 Lab: Git Fundamentals & Your First Docker Container
 
 ## What you'll be able to do after this lab
 
