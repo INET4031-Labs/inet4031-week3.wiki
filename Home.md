@@ -163,7 +163,7 @@ You should see at minimum `app.py` and `requirements.txt`. Open `app.py` and ski
 git status
 git add week-3/app
 git commit -m "feat: add week 3 starter application files"
-git push origin main
+git push origin master
 ```
 
 Notice this staged `week-3/app` specifically, not everything in the working directory with `git add .`. That habit matters more once there are files nearby you don't want committed, which is exactly what Part 6 is about.
