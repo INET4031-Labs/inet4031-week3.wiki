@@ -140,11 +140,11 @@ Replace `<your-username>` with your actual GitHub username. `--clone` creates it
 Your instructor's starter content lives in a separate reference repo, not something you clone directly into your own project. Pull just the files you need into your repo, the same way the old team-based version of this course did it.
 
 ```
-git clone https://github.com/INET4031-Labs/inet4031-week3.git temp-week2
-rm -rf temp-week2/.git
-mkdir -p week-2
-mv temp-week2/app week-2/
-rm -rf temp-week2
+git clone https://github.com/INET4031-Labs/inet4031-week3.git temp-week3
+rm -rf temp-week3/.git
+mkdir -p week-3
+mv temp-week3/app week-3/
+rm -rf temp-week3
 ```
 
 > **Why remove `temp-week2/.git` first?** If you skip that step, you end up with a second, independent Git repository nested inside your own. Git tracks your outer repo but ignores everything inside `temp-week2`, so none of those files would actually show up when you check `git status`.
