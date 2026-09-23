@@ -69,7 +69,7 @@ A new VS Code window opens, connected to your VM. The blue status bar in the bot
 
 Once connected: **File → Open Folder**, and navigate to wherever you'll be keeping your repo (e.g. your home directory). From here on, you can browse, edit, and use the built-in terminal (`` Ctrl+` ``) instead of a separate SSH terminal window, though either works fine, use whichever you're more comfortable with.
 
-Create a new Google Doc for Week 2, same as last week. This is where your discussion answers and screenshots go before submission in Canvas.
+Create a new Google Doc for Week 3, same as last week. This is where your discussion answers and screenshots go before submission in Canvas.
 
 > **Discussion Q1:** Right now your VM is the only place your code exists. If its disk failed tonight, what would you lose? Keep this question in mind as you work through Part 1, you'll be building the answer to "how do I avoid that" for the rest of this lab.
 
@@ -147,12 +147,12 @@ mv temp-week3/app week-3/
 rm -rf temp-week3
 ```
 
-> **Why remove `temp-week2/.git` first?** If you skip that step, you end up with a second, independent Git repository nested inside your own. Git tracks your outer repo but ignores everything inside `temp-week2`, so none of those files would actually show up when you check `git status`.
+> **Why remove `temp-week3/.git` first?** If you skip that step, you end up with a second, independent Git repository nested inside your own. Git tracks your outer repo but ignores everything inside `temp-week3`, so none of those files would actually show up when you check `git status`.
 
 Confirm what landed:
 
 ```
-ls week-2/app/
+ls week-3/app/
 ```
 
 You should see at minimum `app.py` and `requirements.txt`. Open `app.py` and skim it. You don't need to understand every line, but find where it reads its port, and check whether it reads any values from environment variables (look for `os.environ.get(...)`). You'll need both in a few minutes.
@@ -161,14 +161,14 @@ You should see at minimum `app.py` and `requirements.txt`. Open `app.py` and ski
 
 ```
 git status
-git add week-2/app
-git commit -m "feat: add week 2 starter application files"
+git add week-3/app
+git commit -m "feat: add week 3 starter application files"
 git push origin main
 ```
 
-Notice this staged `week-2/app` specifically, not everything in the working directory with `git add .`. That habit matters more once there are files nearby you don't want committed, which is exactly what Part 6 is about.
+Notice this staged `week-3/app` specifically, not everything in the working directory with `git add .`. That habit matters more once there are files nearby you don't want committed, which is exactly what Part 6 is about.
 
-> **Discussion Q3:** `git status` showed you what changed before you staged anything. What's the actual difference between a file that's "modified but not staged" and one that's "staged"? What would `git add .` have picked up here that targeted `git add week-2/app` didn't risk?
+> **Discussion Q3:** `git status` showed you what changed before you staged anything. What's the actual difference between a file that's "modified but not staged" and one that's "staged"? What would `git add .` have picked up here that targeted `git add week-3/app` didn't risk?
 
 ---
 
@@ -260,7 +260,7 @@ docker --version
 
 ### Step 1: Create the Dockerfile
 
-Inside `week-2/app/`, create a file named `Dockerfile` (no extension):
+Inside `week-3/app/`, create a file named `Dockerfile` (no extension):
 
 ```
 FROM python:3.12-slim
@@ -289,7 +289,7 @@ Walk through what each line is doing before moving on:
 
 ### Step 2: Add a `.dockerignore`
 
-Also inside `week-2/app/`:
+Also inside `week-3/app/`:
 
 ```
 __pycache__
@@ -303,7 +303,7 @@ This keeps Python cache files, your Git metadata, and, critically, your `.env` f
 ### Step 3: Build the image
 
 ```
-cd week-2/app
+cd week-3/app
 docker build -t incident-tracker:1.0 .
 ```
 
@@ -324,7 +324,7 @@ Before you create anything that holds a real secret, the `.gitignore` rule that 
 From your repo root (`inet4031-<your-username>/`):
 
 ```
-echo "week-2/app/.env" >> .gitignore
+echo "week-3/app/.env" >> .gitignore
 git add .gitignore
 git commit -m "chore: ignore .env before it exists"
 git push origin main
@@ -333,7 +333,7 @@ git push origin main
 ### Step 2: Now create the example and real files
 
 ```
-cd week-2/app
+cd week-3/app
 echo "FLASK_SECRET_KEY=replace-me" > .env.example
 cp .env.example .env
 ```
@@ -350,7 +350,7 @@ Copy that output into `.env`, replacing `replace-me`.
 
 ```
 cd ../..
-git check-ignore -v week-2/app/.env
+git check-ignore -v week-3/app/.env
 ```
 
 You should see a line pointing at the `.gitignore` rule you just added. If nothing prints, the rule isn't matching, stop and fix it before going further, since an untested `.gitignore` rule is just a guess.
@@ -362,7 +362,7 @@ You should see a line pointing at the `.gitignore` rule you just added. If nothi
 ## Part 7: Run the Container
 
 ```
-cd week-2/app
+cd week-3/app
 docker run -d -p 8080:5000 --env-file .env --name incident-tracker incident-tracker:1.0
 ```
 
@@ -438,7 +438,7 @@ git checkout -b add-dockerfile
 
 ```
 git status
-git add week-2/app/Dockerfile week-2/app/.dockerignore week-2/app/.env.example
+git add week-3/app/Dockerfile week-3/app/.dockerignore week-3/app/.env.example
 git commit -m "feat: containerize the incident tracker app"
 ```
 
@@ -475,10 +475,10 @@ git branch -d add-dockerfile
 
 ## Part 9: Document What You Built
 
-Create `week-2/README.md`:
+Create `week-3/README.md`:
 
 ```markdown
-# Week 2, Containerizing the Incident Tracker
+# Week 3, Containerizing the Incident Tracker
 
 ## What this does
 Packages the Flask incident tracking app into a Docker image and runs it as a container, reachable on port 8080.
@@ -507,8 +507,8 @@ Data does not persist across `docker rm`, no volume is configured yet.
 Commit and push it:
 
 ```
-git add week-2/README.md
-git commit -m "docs: add week 2 README"
+git add week-3/README.md
+git commit -m "docs: add week 3 README"
 git push origin main
 ```
 
@@ -525,19 +525,19 @@ Screenshots showing:
 5. `docker images` showing `incident-tracker:1.0`
 6. `docker ps` showing the container running
 7. The app loading in your browser at `http://localhost:8080`
-8. `git check-ignore -v week-2/app/.env` confirming the ignore rule works
+8. `git check-ignore -v week-3/app/.env` confirming the ignore rule works
 
 Files that should exist in your repo:
 
-- `week-2/app/Dockerfile`
-- `week-2/app/.dockerignore`
-- `week-2/app/.env.example`
-- `week-2/README.md`
+- `week-3/app/Dockerfile`
+- `week-3/app/.dockerignore`
+- `week-3/app/.env.example`
+- `week-3/README.md`
 - `.gitignore` (repo root, containing the `.env` rule)
 
 Files that should **not** exist in your repo:
 
-- `week-2/app/.env`
+- `week-3/app/.env`
 
 Plus answers to all discussion questions above, submitted in your Google Doc via Canvas.
 
