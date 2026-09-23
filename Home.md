@@ -39,7 +39,35 @@ This is the first week working with the incident tracking application, a Flask a
 
 ## Before You Begin
 
-Pick up where Week 1 left off: SSH into your VM (`ssh <your-username>@127.0.0.1 -p 2222`) and confirm Git still works with `git --version`.
+You'll be editing files inside your VM all semester. Doing that over `nano` or `vim` through a raw SSH session works, but a real editor with syntax highlighting, a file tree, and a terminal built in is going to save you a lot of frustration. VS Code's Remote - SSH extension lets you open and edit files that live on the VM directly, using an editor that runs on your own laptop.
+
+### Step 1: Install VS Code
+
+Download it from [code.visualstudio.com](https://code.visualstudio.com/) for your OS (Windows or Mac) and run the installer with default settings.
+
+### Step 2: Install the Remote - SSH extension
+
+1. Open VS Code
+2. Click the Extensions icon in the sidebar (or press `Ctrl+Shift+X` on Windows, `Cmd+Shift+X` on Mac)
+3. Search for **Remote - SSH** (published by Microsoft)
+4. Click **Install**
+
+### Step 3: Connect to your VM
+
+1. Press `Ctrl+Shift+P` (Windows) or `Cmd+Shift+P` (Mac) to open the Command Palette
+2. Type and select **Remote-SSH: Connect to Host**
+3. Select **+ Add New SSH Host**
+4. Enter your VM's connection string, using the same details from Week 1: `ssh <your-username>@127.0.0.1 -p 2222`
+5. When asked which SSH config file to update, pick the default option
+6. Open the Command Palette again, select **Remote-SSH: Connect to Host**, and choose the host you just added
+7. If prompted for the platform, choose **Linux**
+8. Enter your VM's password when prompted
+
+A new VS Code window opens, connected to your VM. The blue status bar in the bottom-left corner will show `SSH: 127.0.0.1` once you're in.
+
+### Step 4: Open your working folder
+
+Once connected: **File → Open Folder**, and navigate to wherever you'll be keeping your repo (e.g. your home directory). From here on, you can browse, edit, and use the built-in terminal (`` Ctrl+` ``) instead of a separate SSH terminal window, though either works fine, use whichever you're more comfortable with.
 
 Create a new Google Doc for Week 2, same as last week. This is where your discussion answers and screenshots go before submission in Canvas.
 
