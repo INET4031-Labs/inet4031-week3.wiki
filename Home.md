@@ -3,7 +3,7 @@
 ## What you'll be able to do after this lab
 
 - Create a personal GitHub repository and authenticate to it from the command line
-- Use the core Git workflow: branch, stage, commit, push, open a pull request, merge, instead of committing straight to `main`
+- Use the core Git workflow: branch, stage, commit, push, open a pull request, merge, instead of committing straight to `master`
 - Open a port forwarding rule so a service running inside your VM is reachable from your own browser
 - Explain the difference between a Docker image and a running container
 - Write a basic Dockerfile from scratch and understand what each instruction does
@@ -21,8 +21,8 @@ This is the first week working with the incident tracking application, a Flask a
 | **Repository (repo)** | A folder Git is tracking the history of. Lives on GitHub (remote) and on your VM (local, after cloning). |
 | **Staging area** | A holding area for changes you're about to commit. `git add` moves changes here; `git commit` locks them in. |
 | **Commit** | A saved snapshot of your staged changes, with a message describing what changed and why. |
-| **Branch** | An independent line of work. `main` is your default branch; a feature branch lets you make changes without touching `main` until they're ready. |
-| **Pull Request (PR)** | A request on GitHub to merge one branch into another, with a review step in between. Even working solo, this gives you a paper trail and a chance to catch your own mistakes before they land in `main`. |
+| **Branch** | An independent line of work. `master` is your default branch; a feature branch lets you make changes without touching `master` until they're ready. |
+| **Pull Request (PR)** | A request on GitHub to merge one branch into another, with a review step in between. Even working solo, this gives you a paper trail and a chance to catch your own mistakes before they land in `master`. |
 | **Remote** | The GitHub-hosted copy of your repo. `origin` is the default name Git gives it. |
 | **Dockerfile** | A text file with step-by-step instructions for building a Docker image: what to start from, what to copy in, what to install, what to run. |
 | **Image** | A built, read-only template containing your app and everything it needs to run. You build an image once; you can run it as a container many times. |
@@ -39,7 +39,7 @@ This is the first week working with the incident tracking application, a Flask a
 
 ## Before You Begin
 
-You'll be editing files inside your VM all semester. Doing that over `nano` or `vim` through a raw SSH session works, but a real editor with syntax highlighting, a file tree, and a terminal built in is going to save you a lot of frustration. VS Code's Remote - SSH extension lets you open and edit files that live on the VM directly, using an editor that runs on your own laptop.
+You'll be editing files inside your VM all semester. Doing that over `nano` or `vim` through a raw SSH session works, but a real editor with syntax highlighting, a file tree, and a terminal built in is going to save you a lot of frustration. VS Code's Remote - SSH extension lets you open and edit files that live on the VM directly, using an editor that runs on your own computer.
 
 ### Step 1: Install VS Code
 
@@ -122,6 +122,8 @@ Verify it worked:
 gh auth status
 ```
 
+**Take a screenshot of `gh auth status` confirming you're authenticated, and add it to your Google Doc.**
+
 ### Step 3: Create the repository
 
 ```
@@ -174,7 +176,7 @@ Notice this staged `week-3/app` specifically, not everything in the working dire
 
 ## Part 3: Open Port 8080 for the Application
 
-Right now your VM works the same way it did last week: reachable for SSH, and nothing else. Later in this lab, your container will publish the app on port 8080 inside the VM. Just like SSH needed its own port forwarding rule, the app needs one too, or the container can be running perfectly and your laptop's browser still won't be able to reach it.
+Right now your VM works the same way it did last week: reachable for SSH, and nothing else. Later in this lab, your container will publish the app on port 8080 inside the VM. Just like SSH needed its own port forwarding rule, the app needs one too, or the container can be running perfectly and your computer's browser still won't be able to reach it.
 
 1. **Shut down the VM** (send the shutdown signal, not power off).
 2. In VirtualBox Manager, select your VM, then **Settings → Network → Adapter 1**. This should already be attached to **NAT** from Week 1.
@@ -303,6 +305,7 @@ This keeps Python cache files, your Git metadata, and, critically, your `.env` f
 ### Step 3: Build the image
 
 ```
+cd .. (Until you're back in your repository root folder)
 cd week-3/app
 docker build -t incident-tracker:1.0 .
 ```
@@ -312,6 +315,8 @@ docker build -t incident-tracker:1.0 .
 ```
 docker images
 ```
+
+**Take a screenshot of `docker images` showing `incident-tracker:1.0`, and add it to your Google Doc.**
 
 ---
 
@@ -327,7 +332,7 @@ From your repo root (`inet4031-<your-username>/`):
 echo "week-3/app/.env" >> .gitignore
 git add .gitignore
 git commit -m "chore: ignore .env before it exists"
-git push origin main
+git push origin master
 ```
 
 ### Step 2: Now create the example and real files
@@ -355,6 +360,8 @@ git check-ignore -v week-3/app/.env
 
 You should see a line pointing at the `.gitignore` rule you just added. If nothing prints, the rule isn't matching, stop and fix it before going further, since an untested `.gitignore` rule is just a guess.
 
+**Take a screenshot of `git check-ignore -v week-3/app/.env` confirming the ignore rule works, and add it to your Google Doc.**
+
 > **Discussion Q7:** Why does `.env.example` get committed while `.env` never does? If a classmate cloned your repo right now, what would they have to do before the app would even run for them?
 
 ---
@@ -377,15 +384,21 @@ Check it's actually running:
 docker ps
 ```
 
-You should see `incident-tracker` with a status of `Up`. From inside the VM:
+You should see `incident-tracker` with a status of `Up`.
+
+**Take a screenshot of `docker ps` showing the container running, and add it to your Google Doc.**
+
+From inside the VM:
 
 ```
 curl http://localhost:8080
 ```
 
-Then, from your **own laptop's browser**, go to `http://localhost:8080`. This should now reach the container, routed through the port forwarding rule you set up in Part 3. Try creating a ticket through the app if the UI supports it, and confirm it shows up.
+Then, from your **own computer's browser**, go to `http://localhost:8080`. This should now reach the container, routed through the port forwarding rule you set up in Part 3. Try creating a ticket through the app if the UI supports it, and confirm it shows up.
 
-> **⚠️ If the browser can't reach it but `curl` inside the VM works:** the container itself is fine. The problem is somewhere in the path between your laptop and the VM, most likely the port forwarding rule from Part 3. Double check the host and guest ports both say 8080 and that Adapter 1 is still attached to NAT.
+**Take a screenshot of the app loaded in your browser at `http://localhost:8080`, and add it to your Google Doc.**
+
+> **⚠️ If the browser can't reach it but `curl` inside the VM works:** the container itself is fine. The problem is somewhere in the path between your computer and the VM, most likely the port forwarding rule from Part 3. Double check the host and guest ports both say 8080 and that Adapter 1 is still attached to NAT.
 
 ### Basic container lifecycle
 
@@ -425,7 +438,7 @@ This shows how much space images, containers, and volumes are actually using. If
 
 ## Part 8: Branch, Commit, and Open a Pull Request
 
-Everything so far in Parts 5 and 6, the Dockerfile, `.dockerignore`, and `.env.example`, has been sitting in your working directory uncommitted. Instead of committing straight to `main`, practice the branch workflow you'll use for the rest of the semester.
+Everything so far in Parts 5 and 6, the Dockerfile, `.dockerignore`, and `.env.example`, has been sitting in your working directory uncommitted. Instead of committing straight to `master`, practice the branch workflow you'll use for the rest of the semester.
 
 ### Step 1: Create a feature branch
 
@@ -461,15 +474,19 @@ Even working solo, open the PR in your browser and look at the diff the way a re
 gh pr merge --merge --delete-branch
 ```
 
+**Take a screenshot of your merged pull request on GitHub, and add it to your Google Doc.**
+
 This merges the PR, deletes the remote branch, and you can clean up locally:
 
 ```
-git checkout main
-git pull origin main
+git checkout master
+git pull origin master
 git branch -d add-dockerfile
 ```
 
-> **Discussion Q9:** What did opening a PR make you look at that you wouldn't have looked at if you'd just run `git push origin main` directly? Is that habit worth keeping once these projects get bigger?
+**Take a screenshot of `git log --oneline` showing your commit history including the merged PR, and add it to your Google Doc.**
+
+> **Discussion Q9:** What did opening a PR make you look at that you wouldn't have looked at if you'd just run `git push origin master` directly? Is that habit worth keeping once these projects get bigger?
 
 ---
 
@@ -509,7 +526,7 @@ Commit and push it:
 ```
 git add week-3/README.md
 git commit -m "docs: add week 3 README"
-git push origin main
+git push origin master
 ```
 
 ---
