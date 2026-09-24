@@ -127,7 +127,7 @@ gh auth status
 ### Step 3: Create the repository
 
 ```
-gh repo create inet4031-<your-username> --clone
+gh repo create inet4031-<your-username> --clone --public
 cd inet4031-<your-username>
 ```
 
