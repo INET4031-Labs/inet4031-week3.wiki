@@ -399,6 +399,7 @@ Then, from your **own computer's browser**, go to `http://localhost:8080`. This 
 **Take a screenshot of the app loaded in your browser at `http://localhost:8080`, and add it to your Google Doc.**
 
 > **⚠️ If the browser can't reach it but `curl` inside the VM works:** the container itself is fine. The problem is somewhere in the path between your computer and the VM, most likely the port forwarding rule from Part 3. Double check the host and guest ports both say 8080 and that Adapter 1 is still attached to NAT.
+> **⚠️ Sometimes if your computer already occupies the 8080 port, VSCode may auto forward it to another port instead. Double check what is being port-forwarded for your containerized application by clicking the "Ports" tab directly above your terminal window in VSCode. You may see something like "http://localhost:8081" which may be where your application lives in instead. This will still count as credit to the screenshot, as long as the application loads on your browser.
 
 ### Basic container lifecycle
 
